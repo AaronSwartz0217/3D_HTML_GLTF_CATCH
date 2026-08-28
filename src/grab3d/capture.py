@@ -10,7 +10,19 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
-from playwright.async_api import Browser, BrowserContext, Page, Response, async_playwright
+from playwright.async_api import (
+    Browser,
+    BrowserContext,
+    Page,
+    Response,
+    async_playwright,
+)
+from playwright.async_api import (
+    Error as PlaywrightError,
+)
+from playwright.async_api import (
+    TimeoutError as PlaywrightTimeoutError,
+)
 
 from .detect import make_candidate
 from .models import Candidate, CaptureResult
@@ -60,7 +72,7 @@ async def _load(page: Page, url: str, options: CaptureOptions) -> None:
     await page.goto(url, wait_until="domcontentloaded", timeout=options.timeout_ms)
     try:
         await page.wait_for_load_state("networkidle", timeout=min(options.timeout_ms, 15_000))
-    except Exception:
+    except PlaywrightTimeoutError:
         log.debug("networkidle was not reached; continuing")
     await page.wait_for_timeout(options.settle_ms)
 
@@ -89,7 +101,7 @@ async def _network_capture(page: Page, url: str, options: CaptureOptions) -> tup
             if candidate:
                 candidates.append(candidate)
                 log.info("candidate %s (%s bytes)", candidate.url, candidate.size)
-        except Exception as exc:
+        except PlaywrightError as exc:
             log.debug("response skipped: %s", exc)
 
     def on_response(response: Response) -> None:

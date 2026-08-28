@@ -45,7 +45,6 @@ def make_candidate(url: str, content_type: str, body: bytes, min_bytes: int) -> 
         score += 100_000_000
     if body[:4] == b"glTF":
         score += 200_000_000
-    if re.search(r"(?:model|mesh|scene|asset|tripo)", url, re.I):
+    if re.search(r"(?:model|mesh|scene|asset|tripo)", url, re.IGNORECASE):
         score += 10_000_000
     return Candidate(url, content_type, body, extension, score)
-
