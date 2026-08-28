@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grab3d"
+version = "1.0.0"
+description = "Capture glTF/GLB assets from web-based 3D viewers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AaronSwartz0217" }]
+dependencies = ["playwright>=1.45,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6"]
+
+[project.scripts]
+grab3d = "grab3d.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grab3d"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
