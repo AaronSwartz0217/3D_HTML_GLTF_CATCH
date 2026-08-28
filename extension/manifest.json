@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "3D HTML GLTF Catch",
+  "version": "1.0.0",
+  "description": "在当前网页中识别并下载已获准加载的 GLB/glTF 模型资源。",
+  "permissions": ["debugger", "downloads", "offscreen", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["floating-panel.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "显示 3D 模型抓取悬浮窗"
+  }
+}
